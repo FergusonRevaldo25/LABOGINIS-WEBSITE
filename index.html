@@ -1,0 +1,865 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Lamborghini</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: #ededee;
+        scroll-behavior: smooth;
+        /* MAIN BACKGROUND IMAGE - images.jpg */
+        background-image: url("images.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      /* Dark overlay for readability */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* ensure all content sits above overlay */
+      .hero,
+      .controls,
+      .container,
+      footer {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* custom scroll */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1a1e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #f5a623;
+        border-radius: 0px; /* sharp edge scroll thumb */
+      }
+
+      /* Logo top left */
+      .logo-top-left {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 15;
+        width: 70px;
+        height: auto;
+        transition: transform 0.2s ease;
+      }
+      .logo-top-left img {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+        border-radius: 0px; /* sharp to match aesthetic */
+      }
+      @media (max-width: 700px) {
+        .logo-top-left {
+          width: 50px;
+          top: 12px;
+          left: 12px;
+        }
+      }
+
+      .logo-top-left {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 15;
+        width: 140px; /* increased from 70px */
+        height: auto;
+        transition: transform 0.2s ease;
+      }
+      @media (max-width: 700px) {
+        .logo-top-left {
+          width: 100px; /* increased from 50px */
+          top: 12px;
+          left: 12px;
+        }
+      }
+
+      /* glowing accents */
+      .glow-text {
+        text-shadow: 0 0 6px rgba(245, 166, 35, 0.5);
+      }
+
+      /* header / hero section */
+      .hero {
+        background: linear-gradient(
+          145deg,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(18, 18, 18, 0.9) 100%
+        );
+        border-bottom: 2px solid rgba(245, 166, 35, 0.4);
+        padding: 2rem 2rem 2rem 2rem;
+        text-align: center;
+        position: relative;
+        backdrop-filter: blur(2px);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #f5a623,
+          #e3b341,
+          #f5a623,
+          transparent
+        );
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, #ffffff 30%, #f5bc70 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 0.5rem;
+      }
+      .hero h1 i {
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+        color: #f5a623;
+        font-size: 2.8rem;
+        margin-right: 12px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        color: #ececec;
+        max-width: 700px;
+        margin: 0 auto;
+        font-weight: 400;
+        text-shadow: 0 1px 2px black;
+      }
+      .badge-stats {
+        display: inline-flex;
+        background: #1f1f24cc;
+        backdrop-filter: blur(4px);
+        padding: 0.5rem 1.2rem;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        border: 1px solid #2d2d35;
+        border-radius: 0px; /* sharp edges for badges */
+      }
+      .badge-stats span {
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+      .badge-stats i {
+        color: #f5a623;
+        margin-right: 6px;
+      }
+
+      /* controls panel */
+      .controls {
+        max-width: 1300px;
+        margin: 2rem auto 0 auto;
+        padding: 0 1.8rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+      }
+      .search-box {
+        flex: 2;
+        min-width: 210px;
+        position: relative;
+      }
+      .search-box i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #f5a623;
+        font-size: 1rem;
+      }
+      .search-box input {
+        width: 100%;
+        background: #17171cee;
+        border: 1px solid #2c2c34;
+        padding: 12px 16px 12px 42px;
+        font-size: 1rem;
+        color: white;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border-radius: 0px; /* sharp input */
+      }
+      .search-box input:focus {
+        outline: none;
+        border-color: #f5a623;
+        box-shadow: 0 0 0 2px rgba(245, 166, 35, 0.3);
+      }
+      .sort-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .sort-group select,
+      .reset-btn {
+        background: #17171cee;
+        border: 1px solid #2c2c34;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #f0f0f0;
+        cursor: pointer;
+        transition: 0.2s;
+        border-radius: 0px; /* sharp corners */
+      }
+      .sort-group select {
+        cursor: pointer;
+      }
+      .reset-btn {
+        background: #25252cee;
+        border-color: #f5a62350;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .reset-btn:hover {
+        background: #f5a623;
+        border-color: #f5a623;
+        color: #0a0a0c;
+      }
+      .sort-group select:hover,
+      .reset-btn:hover {
+        border-color: #f5a623;
+      }
+
+      /* cards grid — SHARP EDGES (zero border-radius) */
+      .container {
+        max-width: 1400px;
+        margin: 2rem auto 3rem auto;
+        padding: 0 1.5rem;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 2rem;
+        transition: all 0.2s;
+      }
+      .car-card {
+        background: #111114dd;
+        backdrop-filter: blur(4px);
+        overflow: hidden;
+        transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid #24242c;
+        cursor: pointer;
+        box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.5);
+        border-radius: 0px !important; /* SHARP EDGES */
+      }
+      .car-card:hover {
+        transform: translateY(-8px);
+        border-color: #f5a623;
+        box-shadow: 0 25px 40px -12px rgba(245, 166, 35, 0.35);
+        background: #111115f2;
+      }
+      .card-img {
+        height: 220px;
+        overflow: hidden;
+        background: #1c1c22;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0px !important;
+      }
+      .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .car-card:hover .card-img img {
+        transform: scale(1.03);
+      }
+      .card-content {
+        padding: 1.5rem 1.3rem 1.8rem;
+        border-radius: 0px;
+      }
+      .car-name {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .car-name span {
+        background: linear-gradient(135deg, #f5bc70, #f5a623);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .year-badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: #25252e;
+        padding: 4px 10px;
+        color: #c9c9cf;
+        border-radius: 0px; /* sharp */
+      }
+      .specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 16px 0 14px;
+        border-top: 1px solid #25252e;
+        padding-top: 14px;
+      }
+      .spec-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #1b1b21cc;
+        padding: 5px 12px;
+        border-radius: 0px; /* sharp */
+      }
+      .spec-item i {
+        color: #f5a623;
+        width: 18px;
+        font-size: 0.9rem;
+      }
+      .price {
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin: 12px 0 6px;
+        letter-spacing: -0.3px;
+        color: #f5c27b;
+      }
+      .engine {
+        font-size: 0.8rem;
+        color: #d0d0dc;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .no-results {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: #0f0f12dd;
+        backdrop-filter: blur(4px);
+        margin-top: 2rem;
+        border: 1px solid #2b2b33;
+        border-radius: 0px;
+      }
+      .no-results i {
+        font-size: 3rem;
+        color: #f5a623;
+        margin-bottom: 1rem;
+      }
+
+      /* Modal styles — SHARP EDGES */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem;
+      }
+      .modal-card {
+        max-width: 750px;
+        width: 100%;
+        background: #111115f2;
+        border: 1px solid #f5a62380;
+        overflow: hidden;
+        animation: fadeUp 0.3s ease;
+        box-shadow: 0 30px 40px rgba(0, 0, 0, 0.6);
+        border-radius: 0px !important; /* SHARP */
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 2rem;
+        background: #000000aa;
+        border-bottom: 1px solid #2e2e38;
+      }
+      .modal-header h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+      }
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #f5a623;
+        transition: 0.2s;
+      }
+      .modal-body {
+        padding: 1.8rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .modal-img {
+        width: 100%;
+        max-height: 350px;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border-radius: 0px;
+      }
+      .modal-specs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        background: #1a1a1fcc;
+        padding: 1rem;
+        margin: 10px 0;
+        border-radius: 0px;
+      }
+      .modal-spec {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .modal-spec i {
+        width: 28px;
+        color: #f5a623;
+        font-size: 1.3rem;
+      }
+      footer {
+        text-align: center;
+        padding: 2rem;
+        border-top: 1px solid #22222a;
+        color: #ccc;
+        font-size: 0.8rem;
+        background: rgba(0, 0, 0, 0.4);
+      }
+      @media (max-width: 700px) {
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .sort-group {
+          justify-content: space-between;
+        }
+        .cards-grid {
+          gap: 1.2rem;
+        }
+        .car-name {
+          font-size: 1.4rem;
+        }
+        .modal-specs-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Logo top left: ritle-image.jpg -->
+    <div class="logo-top-left">
+      <img
+        src="ritle-image.jpg"
+        alt="Lamborghini Logo"
+        onerror="this.style.display = 'none'"
+      />
+    </div>
+
+    <div class="hero">
+      <h1>
+        <i class="fas fa-bull"></i> Lamborghini
+        <span class="glow-text">| Sharp Edges Only</span>
+      </h1>
+
+      <div class="badge-stats">
+        <span><i class="fas fa-tachometer-alt"></i> 0-60 in under 2.9s*</span>
+        <span><i class="fas fa-horse-head"></i> Up to 1015 HP</span>
+        <span><i class="fas fa-microchip"></i> Hybrid V12 Revolution</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search model, engine, or year... e.g., 'Aventador', 'V12'"
+        />
+      </div>
+      <div class="sort-group">
+        <select id="sortSelect">
+          <option value="default">Sort by: Default (Name)</option>
+          <option value="hp_asc">Horsepower: Low → High</option>
+          <option value="hp_desc">Horsepower: High → Low</option>
+          <option value="topSpeed_desc">Top Speed: Fastest First</option>
+          <option value="year_desc">Year: Newest First</option>
+        </select>
+        <button class="reset-btn" id="resetBtn">
+          <i class="fas fa-undo-alt"></i> Reset filters
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="cards-grid" id="carsGrid">
+        <!-- dynamic cards injected via JS — all sharp edges, local images -->
+      </div>
+    </div>
+
+    <footer>
+      <i class="fas fa-bolt"></i> Lamborghini pure adrenaline • Dynamic showcase
+      • Zero border-radius • All edges sharp
+    </footer>
+
+    <!-- Modal with sharp corners -->
+    <div id="carModal" class="modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modalTitle">Lamborghini</h2>
+          <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <img
+            id="modalImage"
+            class="modal-img"
+            alt="Lamborghini detailed view"
+          />
+          <div class="modal-specs-grid" id="modalSpecs"></div>
+          <div
+            id="modalDescription"
+            style="margin-top: 6px; color: #bcbcc6; line-height: 1.4"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---------- LAMBORGHINI DYNAMIC DATABASE with LOCAL IMAGES ----------
+      // All image paths are set to the exact filenames provided by the user.
+      // Make sure these files exist in the same directory as this HTML file.
+      const lamborghiniData = [
+        {
+          id: 1,
+          name: "Aventador SVJ",
+          engine: "6.5L V12 (NA)",
+          hp: 770,
+          topSpeed: "217 mph",
+          topSpeedNum: 217,
+          zeroToSixty: "2.8 s",
+          price: "$517,770",
+          year: 2019,
+          image: "Lamborghini-Aventador_SVJ-2019-hd.jpg",
+          description:
+            "Aventador SVJ — the ultimate V12 flagship with ALA active aerodynamics, Nürburgring record holder.",
+        },
+        {
+          id: 2,
+          name: "Huracán Tecnica",
+          engine: "5.2L V10",
+          hp: 640,
+          topSpeed: "202 mph",
+          topSpeedNum: 202,
+          zeroToSixty: "3.2 s",
+          price: "$275,000",
+          year: 2022,
+          image:
+            "2022-lamborghini-huracan-tecnica-prototype-108-1649256583.jpg",
+          description:
+            "Huracán Tecnica: sharper design, rear-wheel drive steering, naturally aspirated V10 symphony.",
+        },
+        {
+          id: 3,
+          name: "Revuelto",
+          engine: "6.5L V12 Hybrid",
+          hp: 1015,
+          topSpeed: "217 mph",
+          topSpeedNum: 217,
+          zeroToSixty: "2.5 s",
+          price: "$600,000+",
+          year: 2023,
+          image: "revuelto-1.jpg",
+          description:
+            "Revuelto — first HPEV (High Performance Electrified Vehicle) V12 hybrid, eFWD and torque vectoring.",
+        },
+        {
+          id: 4,
+          name: "Urus Performante",
+          engine: "4.0L V8 Bi-Turbo",
+          hp: 666,
+          topSpeed: "190 mph",
+          topSpeedNum: 190,
+          zeroToSixty: "3.3 s",
+          price: "$260,000",
+          year: 2022,
+          image: "Lamborghini Urus Performante.jpg",
+          description:
+            "Super SUV with Performante treatment: lightweight materials, sharper dynamics, race mode.",
+        },
+        {
+          id: 5,
+          name: "Countach LPI 800-4",
+          engine: "6.5L V12 + hybrid",
+          hp: 814,
+          topSpeed: "221 mph",
+          topSpeedNum: 221,
+          zeroToSixty: "2.8 s",
+          price: "$2.64M",
+          year: 2021,
+          image: "COUNTACH (2).jpg",
+          description:
+            "Legend reborn: Countach modern icon, limited to 112 units, futuristic wedge silhouette.",
+        },
+        {
+          id: 6,
+          name: "Sián FKP 37",
+          engine: "6.5L V12 + supercapacitor",
+          hp: 819,
+          topSpeed: "217 mph",
+          topSpeedNum: 217,
+          zeroToSixty: "2.8 s",
+          price: "$3.6M",
+          year: 2020,
+          image: "sian_fkp_37_og.jpg",
+          description:
+            "First hybrid V12 with supercapacitor technology, futuristic design, pure electricity boost.",
+        },
+        {
+          id: 7,
+          name: "Murciélago LP640",
+          engine: "6.5L V12",
+          hp: 640,
+          topSpeed: "211 mph",
+          topSpeedNum: 211,
+          zeroToSixty: "3.4 s",
+          price: "$350,000",
+          year: 2006,
+          image: "Lamborghini-Murcielago_LP640-2006-hd.jpg",
+          description:
+            "Modern V12 icon, scissor doors, legendary gated shifter, glorious naturally aspirated roar.",
+        },
+        {
+          id: 8,
+          name: "Gallardo LP 570-4",
+          engine: "5.2L V10",
+          hp: 570,
+          topSpeed: "202 mph",
+          topSpeedNum: 202,
+          zeroToSixty: "3.4 s",
+          price: "$230,000",
+          year: 2010,
+          image: "lamborghini-gallardo-lp-570-4-superleggera_100307364.jpg",
+          description:
+            "Gallardo Superleggera spirit, lightweight V10, sharp handling and timeless design.",
+        },
+      ];
+
+      // DOM elements
+      const carsGrid = document.getElementById("carsGrid");
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      const resetBtn = document.getElementById("resetBtn");
+      const modal = document.getElementById("carModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalImage = document.getElementById("modalImage");
+      const modalSpecs = document.getElementById("modalSpecs");
+      const modalDescription = document.getElementById("modalDescription");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      let currentFiltered = [...lamborghiniData];
+
+      // Helper: filter by search (name, engine, year, description)
+      function filterModels(searchTerm) {
+        if (!searchTerm.trim()) return [...lamborghiniData];
+        const term = searchTerm.trim().toLowerCase();
+        return lamborghiniData.filter(
+          (car) =>
+            car.name.toLowerCase().includes(term) ||
+            car.engine.toLowerCase().includes(term) ||
+            car.year.toString().includes(term) ||
+            (car.description && car.description.toLowerCase().includes(term)) ||
+            car.price.toLowerCase().includes(term),
+        );
+      }
+
+      // Sorting logic
+      function sortModels(models, sortType) {
+        const arr = [...models];
+        switch (sortType) {
+          case "hp_asc":
+            return arr.sort((a, b) => a.hp - b.hp);
+          case "hp_desc":
+            return arr.sort((a, b) => b.hp - a.hp);
+          case "topSpeed_desc":
+            return arr.sort((a, b) => b.topSpeedNum - a.topSpeedNum);
+          case "year_desc":
+            return arr.sort((a, b) => b.year - a.year);
+          default: // default by name
+            return arr.sort((a, b) => a.name.localeCompare(b.name));
+        }
+      }
+
+      // render dynamic card grid
+      function render() {
+        const searchVal = searchInput.value;
+        const filteredBySearch = filterModels(searchVal);
+        const sortValue = sortSelect.value;
+        const sorted = sortModels(filteredBySearch, sortValue);
+        currentFiltered = sorted;
+
+        if (sorted.length === 0) {
+          carsGrid.innerHTML = `<div class="no-results">
+        <i class="fas fa-tachometer-alt"></i>
+        <h3>No raging bulls found</h3>
+        <p>Try another model or reset filters</p>
+      </div>`;
+          return;
+        }
+
+        carsGrid.innerHTML = sorted
+          .map(
+            (car) => `
+      <div class="car-card" data-id="${car.id}">
+        <div class="card-img">
+          <img src="${car.image}" alt="${car.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x250?text=Lamborghini+${encodeURIComponent(car.name)}'">
+        </div>
+        <div class="card-content">
+          <div class="car-name">
+            <span>${car.name}</span>
+            <div class="year-badge">${car.year}</div>
+          </div>
+          <div class="specs">
+            <div class="spec-item"><i class="fas fa-tachometer-alt"></i> ${car.hp} HP</div>
+            <div class="spec-item"><i class="fas fa-tachometer-alt"></i> ${car.topSpeed}</div>
+            <div class="spec-item"><i class="fas fa-stopwatch"></i> ${car.zeroToSixty}</div>
+          </div>
+          <div class="engine"><i class="fas fa-oil-can"></i> ${car.engine}</div>
+          <div class="price">${car.price}</div>
+        </div>
+      </div>
+    `,
+          )
+          .join("");
+
+        // attach click listeners to each card
+        document.querySelectorAll(".car-card").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            const id = parseInt(card.getAttribute("data-id"));
+            const carDetail = lamborghiniData.find((c) => c.id === id);
+            if (carDetail) openModal(carDetail);
+          });
+        });
+      }
+
+      // Modal dynamic content
+      function openModal(car) {
+        modalTitle.innerText = car.name;
+        modalImage.src = car.image;
+        modalImage.alt = car.name;
+        modalImage.onerror = function () {
+          this.src =
+            "https://via.placeholder.com/750x400?text=Lamborghini+Excellence";
+        };
+        modalSpecs.innerHTML = `
+      <div class="modal-spec"><i class="fas fa-microchip"></i> <strong>Engine:</strong> ${car.engine}</div>
+      <div class="modal-spec"><i class="fas fa-horse-head"></i> <strong>Horsepower:</strong> ${car.hp} HP</div>
+      <div class="modal-spec"><i class="fas fa-tachometer-alt"></i> <strong>Top Speed:</strong> ${car.topSpeed}</div>
+      <div class="modal-spec"><i class="fas fa-stopwatch"></i> <strong>0-60 mph:</strong> ${car.zeroToSixty}</div>
+      <div class="modal-spec"><i class="fas fa-dollar-sign"></i> <strong>Market price:</strong> ${car.price}</div>
+      <div class="modal-spec"><i class="fas fa-calendar-alt"></i> <strong>Year:</strong> ${car.year}</div>
+    `;
+        modalDescription.innerHTML = `<i class="fas fa-quote-left" style="margin-right:8px; color:#f5a623;"></i> ${car.description}`;
+        modal.style.display = "flex";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      // event listeners for filter update
+      searchInput.addEventListener("input", () => {
+        render();
+      });
+      sortSelect.addEventListener("change", () => {
+        render();
+      });
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        sortSelect.value = "default";
+        render();
+      });
+
+      // Close modal via x or click outside
+      closeModalBtn.addEventListener("click", closeModal);
+      window.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.style.display === "flex") closeModal();
+      });
+
+      // initial render
+      render();
+    </script>
+  </body>
+</html>
